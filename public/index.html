@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Minecraft Skin Generator</title>
+  <style>
+    body {font-family:Arial,Helvetica,sans-serif;max-width:600px;margin:auto;padding:20px;}
+    .preview {margin-top:20px;}
+  </style>
+</head>
+<body>
+  <h1>Minecraft Skin Generator</h1>
+  <form id="uploadForm" enctype="multipart/form-data">
+    <input type="file" name="photo" accept="image/*" required />
+    <button type="submit">Generate Skin</button>
+  </form>
+  <div class="preview" id="result"></div>
+  <script>
+    const form = document.getElementById('uploadForm');
+    const resultDiv = document.getElementById('result');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const file = e.target.photo.files[0];
+      const data = new FormData();
+      data.append('photo', file);
+      const res = await fetch('/generate', {method:'POST',body:data});
+      const json = await res.json();
+      resultDiv.innerHTML = `<p>Generated skin:</p><img src="${json.skinUrl}" alt="Skin" width="64" height="64"/>`;
+    });
+  </script>
+</body>
+</html>

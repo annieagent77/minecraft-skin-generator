@@ -1,0 +1,16 @@
+{
+  "name": "minecraft-skin-generator",
+  "version": "0.1.0",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1",
+    "node-fetch": "^2.6.7",
+    "stripe": "^12.14.0",
+    "dotenv": "^16.0.3"
+  }
+}
